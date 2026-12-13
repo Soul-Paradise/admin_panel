@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BadgePercent,
+  Building2,
   ChevronRight,
   CreditCard,
   FileText,
@@ -65,6 +66,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { to: '/orders', label: 'Orders', page: 'ORDERS', icon: Receipt },
       { to: '/commissions', label: 'Commission', page: 'COMMISSION', icon: BadgePercent },
+      { to: '/suppliers', label: 'Suppliers', page: 'SUPPLIERS', icon: Building2 },
       { to: '/coupons', label: 'Coupons', page: 'COUPONS', icon: TicketPercent },
       { to: '/offers', label: 'Offers', page: 'OFFERS', icon: Tag },
       { to: '/custom-payments', label: 'Custom Payments', page: 'CUSTOM_PAYMENTS', icon: CreditCard },

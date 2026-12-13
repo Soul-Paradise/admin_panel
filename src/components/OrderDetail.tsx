@@ -196,14 +196,40 @@ function CommunicationSection({
   );
 }
 
-function FlightSections({ r }: { r: Record<string, any> }) {
+/** Admin-only supplier names (customers never see these). */
+const SUPPLIER_NAMES: Record<string, string> = { BENZY: "Akbar Travels (Benzy)", ARBEE: "Aar Bee Travels" };
+const supplierName = (s: unknown) => SUPPLIER_NAMES[String(s ?? "BENZY")] ?? String(s);
+
+/** Booking references from Arbee's steps (snapshot.arbee). */
+function ArbeeReferences({ r }: { r: Record<string, any> }) {
+  const ab = r.arbee ?? {};
+  return (
+    <Section title="Booking references (Aar Bee Travels)" empty={!ab.refNo}>
+      <Grid
+        rows={[
+          ["Airline PNR", text(ab.pnr)],
+          ["Arbee Booking_RefNo", text(ab.refNo)],
+          ["Ticketing status", text(ab.ticketingStatus)],
+          ["Final status", text(ab.status)],
+          ["Arbee price (priced / at booking)", `${inr(ab.pricedGross)} / ${inr(ab.reprintGross)}`],
+          ["Add-ons priced", inr(ab.addOnsTotal)],
+          ["Wallet debited", `${inr(ab.walletAmount)}${ab.paymentId ? ` (PaymentID ${ab.paymentId})` : ""}`],
+        ]}
+      />
+    </Section>
+  );
+}
+
+function FlightSections({ r, supplier }: { r: Record<string, any>; supplier?: string }) {
   const it = r.itinerary ?? {};
   const req = r.request ?? {};
   const p = r.pricing ?? {};
   const bz = r.benzy ?? {};
+  const arbee = supplier === "ARBEE";
   const ticketPax: any[] = r.ticket?.passengers ?? [];
   return (
     <>
+      {arbee ? <ArbeeReferences r={r} /> : (
       <Section title="Booking references" empty={!bz.transactionId}>
         <Grid
           rows={[
@@ -222,6 +248,7 @@ function FlightSections({ r }: { r: Record<string, any> }) {
           ]}
         />
       </Section>
+      )}
       <CancellationSection cx={r.cancellation} />
       <CommunicationSection r={r} kind="TICKET" />
       <Section title="Price breakup" empty={!r.pricing}>
@@ -242,7 +269,7 @@ function FlightSections({ r }: { r: Record<string, any> }) {
             ["Charged to customer", inr(p.amount)],
             ["Commission", inr(p.commission)],
             [
-              "Benzy gross / net",
+              `${supplierName(supplier)} gross / net`,
               `${inr(p.supplierGross)} / ${inr(p.supplierNet)}`,
             ],
           ]}
@@ -641,7 +668,8 @@ export function OrderDetailModal({
                   "Reference",
                   text(b.pnr ?? b.confirmationId ?? b.policyNumber),
                 ],
-                ["Benzy transaction", text(b.transactionId)],
+                ["Supplier", supplierName(b.supplier)],
+                [`${supplierName(b.supplier)} reference`, text(b.transactionId)],
               ]}
             />
           </Section>
@@ -666,7 +694,7 @@ export function OrderDetailModal({
             </ol>
           </Section>
 
-          {data.service === "FLIGHT" && <FlightSections r={r} />}
+          {data.service === "FLIGHT" && <FlightSections r={r} supplier={b.supplier as string | undefined} />}
           {data.service === "HOTEL" && <HotelSections r={r} />}
           {data.service === "INSURANCE" && <InsuranceSections r={r} />}
 

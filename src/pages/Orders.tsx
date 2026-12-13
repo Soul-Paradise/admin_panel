@@ -8,6 +8,7 @@ import {
   type CommissionAudience,
   type OrderService,
   type OrderStatusGroup,
+  type Supplier,
 } from '../lib/api';
 import { Alert, Badge, EmptyState, HeroStat, IconTile, PageHeader, Pagination, Panel, Spinner } from '../components/ui';
 import { OrderDetailModal } from '../components/OrderDetail';
@@ -80,6 +81,7 @@ export default function Orders() {
   const [service, setService] = useState<OrderService | ''>('');
   const [status, setStatus] = useState<StatusFilter>('paid');
   const [audience, setAudience] = useState<CommissionAudience | ''>('');
+  const [supplier, setSupplier] = useState<Supplier | ''>('');
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -102,6 +104,7 @@ export default function Orders() {
           service: service || undefined,
           status: status === 'all' ? undefined : status,
           audience: audience || undefined,
+          supplier: supplier || undefined,
           search: debouncedSearch || undefined,
           page,
           limit: LIMIT,
@@ -112,7 +115,7 @@ export default function Orders() {
     } finally {
       setLoading(false);
     }
-  }, [service, status, audience, debouncedSearch, page]);
+  }, [service, status, audience, supplier, debouncedSearch, page]);
 
   useEffect(() => {
     load();
@@ -157,7 +160,7 @@ export default function Orders() {
       )}
 
       <Panel title="Filters" className="mb-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-6">
           <div className="md:col-span-2">
             <label className={FIELD_LABEL} htmlFor="orders-search">Search</label>
             <div className="relative">
@@ -197,6 +200,14 @@ export default function Orders() {
               <option value="">Everyone</option>
               <option value="B2C">Customers (B2C)</option>
               <option value="B2B">Booking partners (B2B)</option>
+            </select>
+          </div>
+          <div>
+            <label className={FIELD_LABEL} htmlFor="orders-supplier">Supplier</label>
+            <select id="orders-supplier" value={supplier} onChange={(e) => filter(setSupplier)(e.target.value as Supplier | '')} className={SELECT}>
+              <option value="">All suppliers</option>
+              <option value="BENZY">Akbar Travels (Benzy)</option>
+              <option value="ARBEE">Aar Bee Travels</option>
             </select>
           </div>
         </div>
@@ -249,6 +260,11 @@ export default function Orders() {
                                 {svc.label}
                                 {o.reference ? ` · ${o.reference}` : ''}
                               </div>
+                              {o.supplier && (
+                                <div className="mt-0.5">
+                                  <Badge tone={o.supplier === 'ARBEE' ? 'purple' : 'slate'}>{o.supplier === 'ARBEE' ? 'Aar Bee' : 'Akbar'}</Badge>
+                                </div>
+                              )}
                               <div className="text-[11px] whitespace-nowrap text-inactive">{formatDateTime(o.createdAt)}</div>
                             </div>
                           </div>

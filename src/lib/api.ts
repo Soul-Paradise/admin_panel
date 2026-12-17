@@ -33,7 +33,22 @@ export type AdminPage =
   | 'POLICIES'
   | 'SITE_CONTENT'
   | 'ORDERS'
-  | 'CUSTOMER_MESSAGES';
+  | 'CUSTOMER_MESSAGES'
+  | 'SUPPLIERS';
+
+/** Booking suppliers (admin only - customers never see who supplies a booking). */
+export type Supplier = 'BENZY' | 'ARBEE';
+export type SupplierProduct = 'FLIGHTS' | 'HOTELS' | 'INSURANCE';
+export interface SupplierSwitchRow {
+  supplier: Supplier;
+  label: string;
+  service: SupplierProduct;
+  enabled: boolean;
+  /** The server has the credentials this supplier needs for the product. */
+  configured: boolean;
+  updatedByEmail: string | null;
+  updatedAt: string | null;
+}
 
 export type AccessLevel = 'READ' | 'WRITE';
 
@@ -461,6 +476,8 @@ export type OrderStatusGroup = 'confirmed' | 'in_progress' | 'unpaid' | 'failed'
 export interface AdminOrder {
   id: string;
   service: OrderService;
+  /** Who supplied it (admin only). */
+  supplier?: Supplier;
   bookingId: string;
   /** PNR / hotel confirmation / policy number, once issued. */
   reference: string | null;
@@ -950,6 +967,17 @@ class ApiClient {
   }
 
   // Commission endpoints
+  async getSuppliers(): Promise<SupplierSwitchRow[]> {
+    return this.authenticatedRequest<SupplierSwitchRow[]>('/admin/suppliers');
+  }
+
+  async updateSupplier(supplier: Supplier, service: SupplierProduct, enabled: boolean): Promise<SupplierSwitchRow[]> {
+    return this.authenticatedRequest<SupplierSwitchRow[]>(
+      `/admin/suppliers/${supplier}/${service}`,
+      { method: 'PUT', body: JSON.stringify({ enabled }) },
+    );
+  }
+
   async getCommissions(): Promise<ServiceCommission[]> {
     return this.authenticatedRequest<ServiceCommission[]>('/admin/commissions');
   }
@@ -1254,6 +1282,7 @@ class ApiClient {
     service?: OrderService;
     status?: OrderStatusGroup | 'paid';
     audience?: CommissionAudience;
+    supplier?: Supplier;
     search?: string;
     page?: number;
     limit?: number;
@@ -1262,6 +1291,7 @@ class ApiClient {
     if (params.service) query.set('service', params.service);
     if (params.status) query.set('status', params.status);
     if (params.audience) query.set('audience', params.audience);
+    if (params.supplier) query.set('supplier', params.supplier);
     if (params.search) query.set('search', params.search);
     query.set('page', String(params.page ?? 1));
     query.set('limit', String(params.limit ?? 25));

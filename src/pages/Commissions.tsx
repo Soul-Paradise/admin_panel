@@ -66,6 +66,15 @@ const AUDIENCE_LABELS: Record<CommissionAudience, string> = {
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error && err.message) || fallback;
 
+const categoryLabel = (c: ServiceCommission) =>
+  c.subType ? c.subType.charAt(0).toUpperCase() + c.subType.slice(1) : 'All';
+
+const describe = (c: ServiceCommission) =>
+  `${AUDIENCE_LABELS[c.audience]} ${SERVICE_LABELS[c.serviceType]} (${categoryLabel(c)})`;
+
+/** Switched off or set to 0: customers are charged no commission for it. */
+const isCharged = (c: ServiceCommission) => c.isActive && c.value > 0;
+
 export default function Commissions() {
   const [commissions, setCommissions] = useState<ServiceCommission[]>([]);
   const [activeTab, setActiveTab] = useState<CommissionAudience>('B2C');
@@ -125,8 +134,12 @@ export default function Commissions() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const value = parseFloat(formValue);
-    if (isNaN(value) || value <= 0) {
-      setMessage({ type: 'error', text: 'Please enter a valid positive number' });
+    if (isNaN(value) || value < 0) {
+      setMessage({ type: 'error', text: 'Please enter 0 or a positive number' });
+      return;
+    }
+    if (formCommissionType === 'PERCENTAGE' && value > 100) {
+      setMessage({ type: 'error', text: 'A percentage cannot be more than 100' });
       return;
     }
 
@@ -139,7 +152,13 @@ export default function Commissions() {
           value,
           isActive: formIsActive,
         });
-        setMessage({ type: 'success', text: 'Commission rate updated successfully' });
+        setMessage({
+          type: 'success',
+          text:
+            !formIsActive || value === 0
+              ? 'Commission removed: new searches show prices without it.'
+              : 'Commission rate updated: new searches use the new rate.',
+        });
       } else {
         await api.createCommission({
           serviceType: formServiceType,
@@ -166,7 +185,7 @@ export default function Commissions() {
     setMessage(null);
     try {
       await api.deleteCommission(c.id);
-      setMessage({ type: 'success', text: 'Commission rate deleted' });
+      setMessage({ type: 'success', text: 'Commission rate deleted: new searches show prices without it.' });
       await fetchCommissions();
     } catch (err) {
       setMessage({ type: 'error', text: errorText(err, 'Failed to delete commission') });
@@ -177,6 +196,12 @@ export default function Commissions() {
     setMessage(null);
     try {
       await api.updateCommission(c.id, { isActive: !c.isActive });
+      setMessage({
+        type: 'success',
+        text: c.isActive
+          ? `${describe(c)} commission switched off: new searches show prices without it.`
+          : `${describe(c)} commission switched on.`,
+      });
       await fetchCommissions();
     } catch (err) {
       setMessage({ type: 'error', text: errorText(err, 'Failed to update status') });
@@ -231,7 +256,7 @@ export default function Commissions() {
         stats={
           <>
             <HeroStat icon={BadgePercent} label={`${activeTab} rates`} value={loading ? null : tabRates.length} />
-            <HeroStat icon={CheckCircle2} label="Active rates" value={loading ? null : tabRates.filter((c) => c.isActive).length} />
+            <HeroStat icon={CheckCircle2} label="Active rates" value={loading ? null : tabRates.filter(isCharged).length} />
             <HeroStat icon={Layers} label="Services covered" value={loading ? null : `${servicesWithRates.length} of ${SERVICE_TYPES.length}`} />
           </>
         }
@@ -330,7 +355,8 @@ export default function Commissions() {
                   <input
                     type="number"
                     step="0.01"
-                    min="0.01"
+                    min="0"
+                    max={formCommissionType === 'PERCENTAGE' ? 100 : undefined}
                     value={formValue}
                     onChange={(e) => setFormValue(e.target.value)}
                     placeholder={formCommissionType === 'PERCENTAGE' ? 'e.g. 5' : 'e.g. 200'}
@@ -343,10 +369,11 @@ export default function Commissions() {
                     {formServiceType === 'FLIGHT'
                       ? 'Charged per passenger: 4 tickets in one booking pay this 4 times.'
                       : formServiceType === 'HOTEL'
-                        ? 'Charged per room.'
+                        ? 'Charged per guest (adults + children), once per booking.'
                         : 'Charged once per booking.'}
                   </p>
                 )}
+                <p className="mt-1.5 text-xs text-inactive">Enter 0 to charge no commission.</p>
               </div>
             </div>
 
@@ -360,6 +387,11 @@ export default function Commissions() {
               />
               Active (commission will be applied to prices)
             </label>
+            {!formIsActive && (
+              <p className="-mt-3 mb-5 text-xs text-inactive">
+                Inactive: no commission is added for this service and category.
+              </p>
+            )}
 
             {/* Actions */}
             <div className="flex gap-3">
@@ -396,7 +428,7 @@ export default function Commissions() {
       {!loading &&
         servicesWithRates.map((serviceType) => {
           const items = grouped[serviceType];
-          const activeCount = items.filter((c) => c.isActive).length;
+          const activeCount = items.filter(isCharged).length;
           return (
             <Panel
               key={serviceType}
@@ -424,9 +456,7 @@ export default function Commissions() {
                       {items.map((c) => (
                         <tr key={c.id} className={TROW}>
                           <td className="px-5 py-3.5">
-                            <span className="text-sm font-bold text-foreground">
-                              {c.subType ? c.subType.charAt(0).toUpperCase() + c.subType.slice(1) : 'All'}
-                            </span>
+                            <span className="text-sm font-bold text-foreground">{categoryLabel(c)}</span>
                           </td>
                           <td className="px-5 py-3.5">
                             <span className="text-sm text-inactive">
@@ -434,9 +464,14 @@ export default function Commissions() {
                             </span>
                           </td>
                           <td className="px-5 py-3.5">
-                            <span className="text-sm font-extrabold text-foreground">
+                            <span
+                              className={`text-sm font-extrabold ${isCharged(c) ? 'text-foreground' : 'text-inactive line-through'}`}
+                            >
                               {c.commissionType === 'PERCENTAGE' ? `${c.value}%` : `₹${c.value}`}
                             </span>
+                            {!isCharged(c) && (
+                              <span className="ml-2 text-xs font-semibold text-inactive">Not charged</span>
+                            )}
                           </td>
                           <td className="px-5 py-3.5">
                             {/* The status chip doubles as the toggle. */}

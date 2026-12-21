@@ -253,7 +253,7 @@ export default function AuditLogs() {
                         key={log.id}
                         onClick={() => setExpandedId(expanded ? null : log.id)}
                         className={`cursor-pointer ${
-                          denied ? 'border-l-2 border-l-danger bg-danger-tint transition-colors hover:bg-danger-tint' : TROW
+                          denied ? 'border-l-2 border-l-danger bg-danger/10 transition-colors hover:bg-danger/15' : TROW
                         }`}
                       >
                         <td className="px-5 py-3.5 whitespace-nowrap">
@@ -300,7 +300,7 @@ export default function AuditLogs() {
                       </tr>,
 
                       expanded ? (
-                        <tr key={`${log.id}-details`} className={denied ? 'bg-danger-tint' : 'bg-background/60'}>
+                        <tr key={`${log.id}-details`} className={denied ? 'bg-danger/10' : 'bg-background/60'}>
                           <td colSpan={6} className="px-5 py-4">
                             <div className="mb-3 grid grid-cols-1 gap-4 md:grid-cols-3">
                               <div>

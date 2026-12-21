@@ -430,7 +430,7 @@ export default function UserAccess() {
                               <div
                                 key={page}
                                 className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
-                                  isChanged ? 'border-warn/40 bg-warn-tint' : 'border-tertiary-button hover:border-links/30'
+                                  isChanged ? 'border-warn/40 bg-warn/10' : 'border-tertiary-button hover:border-links/30'
                                 }`}
                               >
                                 <div className="min-w-0">
@@ -488,7 +488,7 @@ export default function UserAccess() {
       {/* Catches the case of editing several admins and forgetting to save the
           ones scrolled off screen. */}
       {dirtyAdmins.length > 1 && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace px-4 py-3 lg:left-[var(--sidebar-w,17rem)]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace/95 px-4 py-3 shadow-[0_-4px_16px_rgba(14,34,56,0.06)] backdrop-blur-sm lg:left-[var(--sidebar-w,17rem)]">
           <div className="mx-auto flex max-w-7xl items-center gap-3">
             <span className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground sm:text-sm">
               {dirtyAdmins.length} admins have unsaved changes

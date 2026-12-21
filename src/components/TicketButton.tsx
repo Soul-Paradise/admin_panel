@@ -42,8 +42,8 @@ export function TicketButton({
         data-testid="ticket-download"
         className={
           size === "md"
-            ? "inline-flex items-center gap-1.5 rounded-full bg-primary-button px-4 py-2 text-sm font-bold text-white hover:bg-secondary-button disabled:opacity-60"
-            : "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-links ring-1 ring-tertiary-button hover:bg-primary-tint disabled:opacity-60"
+            ? "inline-flex items-center gap-1.5 rounded-full bg-primary-button px-4 py-2 text-sm font-bold text-white hover:opacity-90 disabled:opacity-60"
+            : "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-links ring-1 ring-tertiary-button hover:bg-primary-tint/50 disabled:opacity-60"
         }
       >
         {busy ? (

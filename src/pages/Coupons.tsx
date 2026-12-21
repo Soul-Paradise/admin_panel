@@ -553,7 +553,7 @@ export default function Coupons() {
                         <button
                           onClick={() => handleToggleActive(coupon)}
                           title="Click to toggle"
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold hover:underline ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold transition-opacity hover:opacity-80 ${
                             TONES[coupon.isActive ? 'green' : 'slate']
                           }`}
                         >

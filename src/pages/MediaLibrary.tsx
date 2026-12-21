@@ -392,7 +392,7 @@ export default function MediaLibrary() {
                       {!m.isVisible && !m.missing && <Badge tone="amber">Hidden</Badge>}
                     </div>
                     {editable && (
-                      <label className="absolute top-2 right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-white shadow">
+                      <label className="absolute top-2 right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-white/90 shadow">
                         <input type="checkbox" checked={selected.has(m.id)} onChange={() => toggleSelect(m.id)} aria-label={`Select ${m.title}`} className="h-4 w-4 accent-primary-button" />
                       </label>
                     )}
@@ -509,7 +509,7 @@ function IconButton({ label, onClick, disabled, danger, children }: { label: str
       disabled={disabled}
       title={label}
       aria-label={label}
-      className={`${ICON_BTN} ${danger ? 'hover:!bg-danger-tint hover:!text-danger' : ''}`}
+      className={`${ICON_BTN} ${danger ? 'hover:!bg-danger/10 hover:!text-danger' : ''}`}
     >
       {children}
     </button>

@@ -26,7 +26,7 @@ import { Alert, Badge, EmptyState, HeroStat, Modal, PageHeader, Panel, Spinner }
 import { BTN_GHOST, BTN_PRIMARY, BTN_SM, LABEL, PAGE } from '../lib/ui-styles';
 
 const GLASS_PILL =
-  'inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition-colors hover:bg-ink-raised-hover';
+  'inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20';
 
 const ICON_BTN =
   'flex h-8 w-8 items-center justify-center rounded-lg text-inactive transition-colors hover:bg-primary-tint hover:text-links disabled:pointer-events-none disabled:opacity-30';
@@ -533,7 +533,7 @@ export default function SitePageEditor() {
       )}
 
       {dirty && editable && open && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace px-4 py-3 lg:left-[var(--sidebar-w,17rem)]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace/95 px-4 py-3 shadow-[0_-4px_16px_rgba(14,34,56,0.06)] backdrop-blur-sm lg:left-[var(--sidebar-w,17rem)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3">
             <p className="flex-1 text-sm font-semibold text-foreground">
               Unsaved changes in {open.label}

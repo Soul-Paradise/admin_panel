@@ -6,7 +6,7 @@ import {
   BTN_GHOST,
   BTN_PRIMARY,
   FIELD_LABEL,
-  SOLIDS,
+  GRADIENTS,
   INPUT,
   LINK_BTN,
   LINK_BTN_DANGER,
@@ -32,14 +32,14 @@ const CATEGORY_LABELS: Record<OfferCategory, string> = {
 const CATEGORIES: OfferCategory[] = ['ALL_OFFERS', 'BANK_OFFERS', 'FLIGHTS', 'HOTELS', 'HOLIDAYS', 'VISA'];
 const COLOR_THEMES: ColorTheme[] = ['blue', 'green', 'orange', 'purple', 'teal', 'pink'];
 
-/** Same solid colours the homepage Offers cards use for each theme. */
+/** Same gradients the homepage Offers cards use for each theme. */
 const COLOR_PREVIEW: Record<ColorTheme, string> = {
-  blue: SOLIDS.blue,
-  green: SOLIDS.green,
-  orange: SOLIDS.orange,
-  purple: SOLIDS.purple,
-  teal: SOLIDS.teal,
-  pink: SOLIDS.pink,
+  blue: `bg-gradient-to-br ${GRADIENTS.blue}`,
+  green: `bg-gradient-to-br ${GRADIENTS.green}`,
+  orange: `bg-gradient-to-br ${GRADIENTS.orange}`,
+  purple: `bg-gradient-to-br ${GRADIENTS.purple}`,
+  teal: `bg-gradient-to-br ${GRADIENTS.teal}`,
+  pink: `bg-gradient-to-br ${GRADIENTS.pink}`,
 };
 
 const categoryTone: Record<OfferCategory, Tone> = {
@@ -393,7 +393,7 @@ export default function Offers() {
                     <button
                       onClick={() => handleToggleActive(offer)}
                       title="Click to toggle"
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold hover:underline ${
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold transition-opacity hover:opacity-80 ${
                         TONES[offer.isActive ? 'green' : 'slate']
                       }`}
                     >

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { BTN_GHOST, BTN_SM, CARD, CARD_LINK, SOLIDS, LABEL, TONES, type Accent, type Tone } from '../lib/ui-styles';
+import { BTN_GHOST, BTN_SM, CARD, CARD_LINK, GRADIENTS, LABEL, TONES, type Accent, type Tone } from '../lib/ui-styles';
 import { adminSlotFor, useSiteImages } from '../hooks/useSiteImages';
 
 /**
@@ -32,9 +32,9 @@ export function Alert({
   onClose?: () => void;
 }) {
   const style = {
-    success: 'border-success/30 bg-success-tint text-success',
-    error: 'border-danger/30 bg-danger-tint text-danger',
-    warn: 'border-warn/40 bg-warn-tint text-amber-800',
+    success: 'border-success/30 bg-success/10 text-success',
+    error: 'border-danger/30 bg-danger/10 text-danger',
+    warn: 'border-warn/40 bg-warn/10 text-amber-800',
     info: 'border-links/20 bg-primary-tint text-links',
   }[tone];
   return (
@@ -89,11 +89,16 @@ export function PageHeader({
   // Photo comes from Site Content > Site-wide images; none means the navy design.
   const src = image ?? images?.admin?.[adminSlotFor(section ?? (typeof eyebrow === 'string' ? eyebrow : ''))] ?? null;
   return (
-    <section className="animate-fade-up relative mb-6 overflow-hidden rounded-3xl bg-ink shadow-xl sm:mb-8">
+    <section className="animate-fade-up relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-ink-soft to-ink shadow-xl shadow-ink/10 sm:mb-8">
       {src ? (
         <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      ) : null}
-      {src && <div className="absolute inset-0 bg-ink/75" aria-hidden="true" />}
+      ) : (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <span className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-blue-500/25 blur-3xl" />
+          <span className="absolute -bottom-28 left-1/4 h-64 w-64 rounded-full bg-orange-500/15 blur-3xl" />
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/80 to-ink/30" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-1 bg-links" aria-hidden="true" />
 
       <div className="relative px-5 py-6 sm:px-8 sm:py-8">
@@ -103,7 +108,7 @@ export function PageHeader({
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">{title}</h1>
             {subtitle && <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">{subtitle}</p>}
             {note && (
-              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-3 py-1 text-xs font-semibold text-white/85 ring-1 ring-white/15">
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur">
                 {note}
               </p>
             )}
@@ -117,17 +122,17 @@ export function PageHeader({
   );
 }
 
-/** Stat card for the hero banner (value null = loading). */
+/** Frosted stat card for the hero banner (value null = loading). */
 export function HeroStat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: ReactNode | null }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-ink-raised px-4 py-3 ring-1 ring-white/15">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-raised-hover text-white">
+    <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15 backdrop-blur">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">{label}</p>
         {value === null ? (
-          <div className="mt-1.5 h-5 w-16 animate-pulse rounded-full bg-ink-raised-hover" />
+          <div className="mt-1.5 h-5 w-16 animate-pulse rounded-full bg-white/20" />
         ) : (
           <p className="truncate text-xl font-extrabold tabular-nums text-white">{value}</p>
         )}
@@ -201,7 +206,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className={`inline-flex max-w-full flex-wrap gap-1 rounded-full p-1 ${glass ? 'bg-ink-raised ring-1 ring-white/15' : 'bg-slate-100'}`}
+      className={`inline-flex max-w-full flex-wrap gap-1 rounded-full p-1 ${glass ? 'bg-white/10 ring-1 ring-white/15 backdrop-blur' : 'bg-slate-100'}`}
     >
       {options.map((o) => {
         const isActive = o.key === active;
@@ -234,14 +239,14 @@ export function Tabs<T extends string>({
 }
 
 // ---------------------------------------------------------------------------
-// Stat tile with the site's solid IconTile
+// Stat tile with the site's gradient IconTile
 // ---------------------------------------------------------------------------
 
 
 export function IconTile({ icon: Icon, accent = 'blue', size = 'md' }: { icon: LucideIcon; accent?: Accent; size?: 'sm' | 'md' }) {
   const s = size === 'sm' ? 'h-9 w-9 rounded-lg [&>svg]:h-4 [&>svg]:w-4' : 'h-11 w-11 rounded-xl [&>svg]:h-5 [&>svg]:w-5';
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center ${SOLIDS[accent]} text-white shadow-md transition-transform duration-300 ${s}`}>
+    <span className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-br ${GRADIENTS[accent]} text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${s}`}>
       <Icon />
     </span>
   );
@@ -372,7 +377,7 @@ export function Modal({
   wide?: boolean;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"

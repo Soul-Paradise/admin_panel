@@ -27,7 +27,7 @@ import { useAccess } from '../hooks/useAccess';
 import { siteUrl, timeAgo } from '../lib/site';
 import PolicyPreview from '../components/PolicyPreview';
 import { Alert, Badge, EmptyState, HeroStat, Modal, PageHeader, Panel, Spinner, Tabs } from '../components/ui';
-import { BTN_GHOST, BTN_PRIMARY, BTN_SM, FIELD_LABEL, SOLIDS, INPUT, LABEL, PAGE, type Accent } from '../lib/ui-styles';
+import { BTN_GHOST, BTN_PRIMARY, BTN_SM, FIELD_LABEL, GRADIENTS, INPUT, LABEL, PAGE, type Accent } from '../lib/ui-styles';
 
 // Server limits (src/legal/dto/legal.dto.ts) - mirrored so problems show before Save.
 const MAX = { title: 200, description: 2000, meta: 320, helpTitle: 200, helpText: 2000, sections: 60 };
@@ -119,7 +119,7 @@ const invalid = (bad: boolean) => (bad ? '!border-danger/60 ring-2 ring-danger/1
 const TEXTAREA = `${INPUT} resize-y leading-relaxed [field-sizing:content]`;
 
 const GLASS_PILL =
-  'inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition-colors hover:bg-ink-raised-hover';
+  'inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20';
 
 type Mode = 'edit' | 'preview';
 
@@ -525,7 +525,7 @@ export default function PolicyEditor() {
                   </button>
                 )}
                 {problems.length > 1 && (
-                  <ul className="mt-2 space-y-1 rounded-xl bg-danger-tint px-3 py-2 text-xs font-semibold text-danger">
+                  <ul className="mt-2 space-y-1 rounded-xl bg-danger/10 px-3 py-2 text-xs font-semibold text-danger">
                     {problems.slice(0, 5).map((p) => (
                       <li key={p}>• {p}</li>
                     ))}
@@ -584,7 +584,7 @@ export default function PolicyEditor() {
 
       {/* Sticky save bar, like User Access's */}
       {dirty && editable && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace px-4 py-3 lg:left-[var(--sidebar-w,17rem)]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace/95 px-4 py-3 shadow-[0_-4px_16px_rgba(14,34,56,0.06)] backdrop-blur-sm lg:left-[var(--sidebar-w,17rem)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3">
             <p className="flex-1 text-sm font-semibold text-foreground">
               Unsaved changes
@@ -703,8 +703,8 @@ function SectionEditor({
     <div className={`rounded-2xl border bg-peace p-4 sm:p-5 ${empty ? 'border-danger/40' : 'border-tertiary-button'}`}>
       <div className="flex items-start gap-3">
         <span
-          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-            SOLIDS[ACCENT_CYCLE[index % ACCENT_CYCLE.length]]
+          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${
+            GRADIENTS[ACCENT_CYCLE[index % ACCENT_CYCLE.length]]
           } text-sm font-extrabold text-white shadow-md`}
         >
           {String(n).padStart(2, '0')}
@@ -734,7 +734,7 @@ function SectionEditor({
           <button
             type="button"
             onClick={onRemove}
-            className={`${ICON_BTN} hover:!bg-danger-tint hover:!text-danger`}
+            className={`${ICON_BTN} hover:!bg-danger/10 hover:!text-danger`}
             title="Delete section"
             aria-label={`Delete section ${n}`}
           >
@@ -761,7 +761,7 @@ function SectionEditor({
             <button
               type="button"
               onClick={() => onChange({ paragraphs: section.paragraphs.filter((_, j) => j !== i) })}
-              className={`${ICON_BTN} mt-1 shrink-0 hover:!bg-danger-tint hover:!text-danger`}
+              className={`${ICON_BTN} mt-1 shrink-0 hover:!bg-danger/10 hover:!text-danger`}
               title="Remove paragraph"
               aria-label={`Remove paragraph ${i + 1} of section ${n}`}
             >
@@ -778,7 +778,7 @@ function SectionEditor({
           <p className="mt-0.5 text-xs text-inactive">Callouts with a blue edge, for key points.</p>
         </div>
         {section.subsections.map((h, i) => (
-          <div key={i} className="rounded-xl border-l-4 border-links bg-primary-tint p-3">
+          <div key={i} className="rounded-xl border-l-4 border-links bg-links/5 p-3">
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1 space-y-2">
                 <input
@@ -800,7 +800,7 @@ function SectionEditor({
               <button
                 type="button"
                 onClick={() => onChange({ subsections: section.subsections.filter((_, j) => j !== i) })}
-                className={`${ICON_BTN} shrink-0 hover:!bg-danger-tint hover:!text-danger`}
+                className={`${ICON_BTN} shrink-0 hover:!bg-danger/10 hover:!text-danger`}
                 title="Remove highlight"
                 aria-label={`Remove highlight ${i + 1} of section ${n}`}
               >

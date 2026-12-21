@@ -380,7 +380,7 @@ function ApplicationDetail({
       </Panel>
 
       {application.rejectionReason && (
-        <div className="rounded-2xl border border-danger/30 bg-danger-tint p-5">
+        <div className="rounded-2xl border border-danger/30 bg-danger/5 p-5">
           <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-danger">Previous rejection reason</p>
           <p className="text-sm text-foreground">{application.rejectionReason}</p>
         </div>

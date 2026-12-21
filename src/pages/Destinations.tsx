@@ -18,12 +18,18 @@ import { api, type Destination, type DestinationInput, type DestinationList } fr
 import { useAccess } from '../hooks/useAccess';
 import ImagePicker from '../components/ImagePicker';
 import { Alert, Badge, EmptyState, HeroStat, Modal, PageHeader, Panel, Spinner } from '../components/ui';
-import { BTN_DANGER, BTN_GHOST, BTN_OUTLINE, BTN_PRIMARY, BTN_SM, FIELD_LABEL, INPUT, PAGE, SOLIDS } from '../lib/ui-styles';
+import { BTN_DANGER, BTN_GHOST, BTN_OUTLINE, BTN_PRIMARY, BTN_SM, FIELD_LABEL, INPUT, PAGE } from '../lib/ui-styles';
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error && err.message) || fallback;
 
-/** Card colours when a destination has no photo (same palette as the site's trip cards). */
-const TILE_COLOURS = [SOLIDS.blue, SOLIDS.green, SOLIDS.orange, SOLIDS.purple, SOLIDS.teal, SOLIDS.pink];
+/** Card gradients when a destination has no photo (same palette as the site's trip cards). */
+const GRADIENTS = [
+  'from-blue-500 to-indigo-700',
+  'from-emerald-500 to-teal-700',
+  'from-orange-500 to-red-600',
+  'from-purple-500 to-violet-700',
+  'from-teal-500 to-cyan-700',
+];
 
 const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -306,7 +312,7 @@ export default function Destinations() {
 
       {/* Sticky save bar for the home selection */}
       {editable && dirty && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace px-4 py-3 lg:left-[var(--sidebar-w,17rem)]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-tertiary-button bg-peace/95 px-4 py-3 shadow-[0_-4px_16px_rgba(14,34,56,0.06)] backdrop-blur-sm lg:left-[var(--sidebar-w,17rem)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3">
             <p className="flex-1 text-sm font-semibold text-foreground">Unsaved home page selection ({draft.length} / {max})</p>
             <button type="button" onClick={() => setDraft(savedIds)} disabled={saving} className={`${BTN_GHOST} ${BTN_SM}`}>
@@ -378,17 +384,18 @@ function TripCard({ d, index }: { d: Destination; index: number }) {
   const [broken, setBroken] = useState(false);
   const img = d.resolvedImage && !broken ? d.resolvedImage : null;
   return (
-    <div className={`relative aspect-[3/4] overflow-hidden rounded-2xl shadow-md ${TILE_COLOURS[index % TILE_COLOURS.length]}`}>
+    <div className={`relative aspect-[3/4] overflow-hidden rounded-2xl bg-gradient-to-br shadow-md ${GRADIENTS[index % GRADIENTS.length]}`}>
       {img ? (
         <img src={img} alt="" onError={() => setBroken(true)} className="absolute inset-0 h-full w-full object-cover" />
       ) : (
         <MapPin className="absolute top-3 right-3 h-6 w-6 text-white/50" />
       )}
-      <div className="absolute inset-x-0 bottom-0 bg-ink/85 p-3 text-white">
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-3 text-white">
         <p className="truncate text-sm font-extrabold">{d.title}</p>
         {d.subtitle && <p className="line-clamp-2 text-[11px] text-white/80">{d.subtitle}</p>}
       </div>
-      <span className="absolute top-2 left-2 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-ink">#{index + 1}</span>
+      <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-extrabold text-ink">#{index + 1}</span>
     </div>
   );
 }
@@ -399,7 +406,7 @@ function Thumb({ d }: { d: Destination }) {
     return <img src={d.resolvedImage} alt="" onError={() => setBroken(true)} className="h-24 w-24 shrink-0 rounded-xl object-cover" />;
   }
   return (
-    <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-inactive">
+    <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 text-inactive">
       <MapPin className="h-7 w-7" />
     </span>
   );

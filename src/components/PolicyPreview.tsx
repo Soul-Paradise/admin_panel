@@ -1,19 +1,19 @@
 import { HelpCircle, Mail, MapPin } from 'lucide-react';
 import type { LegalDocumentContent } from '../lib/api';
-import { SOLIDS, type Accent } from '../lib/ui-styles';
+import { GRADIENTS, type Accent } from '../lib/ui-styles';
 
 /** Same accent order as the site's LegalPage section badges. */
 const ACCENT_CYCLE: Accent[] = ['blue', 'green', 'orange', 'purple', 'teal', 'pink'];
 
 /**
  * Renders a policy the way the public LegalPage does: intro, numbered section
- * cards with solid badges, blue callouts and the navy help card. Used for
+ * cards with gradient badges, blue callouts and the navy help card. Used for
  * the editor's Preview tab and for previewing old versions.
  */
 export default function PolicyPreview({ doc }: { doc: LegalDocumentContent }) {
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl bg-ink p-6 text-white shadow-sm sm:p-8">
+      <div className="rounded-2xl bg-gradient-to-br from-ink-soft to-ink p-6 text-white shadow-sm sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">Policy preview</p>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{doc.title || 'Untitled policy'}</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-white/80">{doc.description}</p>
@@ -28,8 +28,8 @@ export default function PolicyPreview({ doc }: { doc: LegalDocumentContent }) {
         <article key={i} className="rounded-2xl bg-peace p-6 shadow-sm ring-1 ring-tertiary-button sm:p-8">
           <header className="flex items-start gap-4">
             <span
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                SOLIDS[ACCENT_CYCLE[i % ACCENT_CYCLE.length]]
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${
+                GRADIENTS[ACCENT_CYCLE[i % ACCENT_CYCLE.length]]
               } text-sm font-extrabold text-white shadow-md`}
             >
               {String(i + 1).padStart(2, '0')}
@@ -43,7 +43,7 @@ export default function PolicyPreview({ doc }: { doc: LegalDocumentContent }) {
               </p>
             ))}
             {section.subsections.map((sub, idx) => (
-              <div key={idx} className="rounded-xl border-l-4 border-links bg-primary-tint p-4">
+              <div key={idx} className="rounded-xl border-l-4 border-links bg-links/5 p-4">
                 <h4 className="font-semibold text-foreground">{sub.title}</h4>
                 <p className="mt-1 leading-relaxed whitespace-pre-line text-inactive">{sub.content}</p>
               </div>
@@ -52,9 +52,10 @@ export default function PolicyPreview({ doc }: { doc: LegalDocumentContent }) {
         </article>
       ))}
 
-      <section className="relative overflow-hidden rounded-2xl bg-ink p-6 text-white shadow-lg sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink-soft to-ink p-6 text-white shadow-lg sm:p-8">
+        <span className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/10" />
         <div className="relative flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-raised-hover">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
             <HelpCircle className="h-6 w-6" />
           </span>
           <h3 className="text-xl font-bold">{doc.helpTitle}</h3>

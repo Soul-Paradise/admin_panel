@@ -171,7 +171,7 @@ export default function CustomerMessages() {
           <button
             onClick={() => load()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition-colors hover:bg-ink-raised-hover disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -300,7 +300,7 @@ export default function CustomerMessages() {
                       <tr
                         key={m.id}
                         onClick={() => setOpenId(m.id)}
-                        className={`cursor-pointer align-top ${TROW} ${unread ? 'bg-primary-tint/20' : ''}`}
+                        className={`cursor-pointer align-top ${TROW} ${unread ? 'bg-primary-tint' : ''}`}
                       >
                         <td className="px-5 py-3.5 whitespace-nowrap text-foreground">{formatDateTime(m.createdAt)}</td>
                         <td className="px-5 py-3.5">
@@ -458,7 +458,7 @@ function DeliverySettings({
                   type="button"
                   onClick={() => setDraft(draft.filter((e) => e !== email))}
                   aria-label={`Remove ${email}`}
-                  className="rounded-full p-0.5 hover:bg-links/15"
+                  className="rounded-full p-0.5 hover:bg-primary-tint"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

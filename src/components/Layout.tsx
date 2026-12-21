@@ -159,8 +159,8 @@ export default function Layout() {
   const linkClasses = ({ isActive }: { isActive: boolean }) =>
     `group relative flex items-center gap-3 rounded-xl px-2.5 py-1 text-sm transition-all duration-200 ${rail('lg:justify-center lg:px-0')} ${
       isActive
-        ? 'bg-primary-button font-bold text-white shadow-lg shadow-blue-950/40'
-        : 'font-semibold text-white/65 hover:bg-white/[0.06] hover:text-white'
+        ? 'bg-primary-button font-bold text-white shadow-lg'
+        : 'font-semibold text-white/65 hover:bg-ink-soft hover:text-white'
     }`;
 
   const collapseButton = (
@@ -170,7 +170,7 @@ export default function Layout() {
       aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       aria-expanded={!collapsed}
       title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-      className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition-colors hover:bg-white/15 hover:text-white lg:flex"
+      className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-soft text-white/70 ring-1 ring-white/10 transition-colors hover:bg-ink-raised-hover hover:text-white lg:flex"
     >
       {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
     </button>
@@ -180,12 +180,6 @@ export default function Layout() {
     <>
       {/* Same brand stripe as the top of the site's footer */}
       <div className="h-1 shrink-0 bg-links" aria-hidden="true" />
-
-      {/* Soft glows, like the site's auth pages */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <span className="absolute -top-20 -left-16 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" />
-        <span className="absolute -right-24 bottom-24 h-56 w-56 rounded-full bg-orange-500/10 blur-3xl" />
-      </div>
 
       <div className={`relative flex shrink-0 items-center justify-between gap-2 px-5 pt-3 pb-2 ${rail('lg:flex-col lg:px-3')}`}>
         <div className="flex min-w-0 items-center gap-3">
@@ -200,7 +194,7 @@ export default function Layout() {
           type="button"
           onClick={() => setNavOpen(false)}
           aria-label="Close menu"
-          className="-mr-2 rounded-lg p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+          className="-mr-2 rounded-lg p-2 text-white/70 transition-colors hover:bg-ink-raised hover:text-white lg:hidden"
         >
           <X className="h-5 w-5" strokeWidth={1.75} />
         </button>
@@ -212,7 +206,7 @@ export default function Layout() {
         ) : visibleGroups.length === 0 ? (
           // An admin with no grants at all. Say so plainly rather than showing
           // an empty sidebar that looks like a broken page.
-          <div className={`mx-1 rounded-xl bg-white/5 px-3 py-3 text-xs leading-relaxed text-white/70 ring-1 ring-white/10 ${rail('lg:hidden')}`}>
+          <div className={`mx-1 rounded-xl bg-ink-soft px-3 py-3 text-xs leading-relaxed text-white/70 ring-1 ring-white/10 ${rail('lg:hidden')}`}>
             No sections have been assigned to your account yet. Ask a super admin to grant you access.
           </div>
         ) : (
@@ -220,7 +214,7 @@ export default function Layout() {
             <div key={group.title} className="mt-2 first:mt-0">
               <p className={`mb-0.5 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/35 ${rail('lg:hidden')}`}>{group.title}</p>
               {/* In the icon rail a thin rule stands in for the group title. */}
-              <div className={`mx-auto mb-2 hidden h-px w-8 bg-white/10 ${rail('lg:block')}`} aria-hidden="true" />
+              <div className={`mx-auto mb-2 hidden h-px w-8 bg-ink-raised ${rail('lg:block')}`} aria-hidden="true" />
               <div className="space-y-0.5">
                 {group.items.map((item) => (
                   <NavLink
@@ -236,7 +230,7 @@ export default function Layout() {
                       <>
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                            isActive ? 'bg-white/20' : 'bg-white/[0.06] group-hover:bg-white/10'
+                            isActive ? 'bg-secondary-button' : 'bg-ink-soft group-hover:bg-ink-raised'
                           } ${rail('lg:h-9 lg:w-9')}`}
                         >
                           <item.icon className="h-4 w-4" strokeWidth={isActive ? 2.25 : 1.9} />
@@ -255,7 +249,7 @@ export default function Layout() {
 
       {/* Account card */}
       <div className="relative shrink-0 p-3">
-        <div className={`rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 backdrop-blur ${rail('lg:p-2')}`}>
+        <div className={`rounded-2xl bg-ink-soft p-3 ring-1 ring-white/10 ${rail('lg:p-2')}`}>
           <div className={`flex items-center gap-2.5 ${rail('lg:justify-center')}`}>
             <div
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-button text-xs font-extrabold tracking-wide text-white ring-2 ring-white/20"
@@ -269,14 +263,14 @@ export default function Layout() {
             </div>
           </div>
 
-          <div className="my-2.5 h-px bg-white/10" />
+          <div className="my-2.5 h-px bg-ink-raised" />
 
           {/* Role and sign-out share a row: the badge is a label, not an action,
               so it reads better beside the button than stacked above it. */}
           <div className={`flex items-center justify-between gap-2 ${rail('lg:justify-center')}`}>
             <span
               className={`inline-flex h-7 min-w-0 items-center gap-1.5 truncate rounded-full px-2.5 text-[11px] leading-none font-bold ${
-                isSuperAdmin ? 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-300/30' : 'bg-white/10 text-white/75 ring-1 ring-white/15'
+                isSuperAdmin ? 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-300/30' : 'bg-ink-raised text-white/75 ring-1 ring-white/15'
               } ${rail('lg:hidden')}`}
             >
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
@@ -287,7 +281,7 @@ export default function Layout() {
               onClick={logout}
               aria-label="Sign out"
               title={collapsed ? 'Sign out' : undefined}
-              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-bold text-white/80 ring-1 ring-white/15 transition-colors duration-200 hover:bg-danger hover:text-white hover:ring-danger ${rail('lg:h-9 lg:w-9 lg:justify-center lg:px-0')}`}
+              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-ink-raised px-3 text-xs font-bold text-white/80 ring-1 ring-white/15 transition-colors duration-200 hover:bg-danger hover:text-white hover:ring-danger ${rail('lg:h-9 lg:w-9 lg:justify-center lg:px-0')}`}
             >
               <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
               <span className={rail('lg:hidden')}>Sign out</span>
@@ -303,13 +297,13 @@ export default function Layout() {
     // chrome below the environment banner instead of under it.
     <div className="min-h-[calc(100dvh-var(--staging-h))] bg-background lg:flex" style={{ '--sidebar-w': collapsed ? NARROW : WIDE } as CSSProperties}>
       {/* Mobile top bar - the only way to reach the nav below lg. */}
-      <header className="sticky top-[var(--staging-h)] z-30 flex h-16 items-center gap-2 border-b border-white/10 bg-gradient-to-r from-ink-soft to-ink px-4 text-white shadow-md lg:hidden">
+      <header className="sticky top-[var(--staging-h)] z-30 flex h-16 items-center gap-2 border-b border-white/10 bg-ink px-4 text-white shadow-md lg:hidden">
         <button
           type="button"
           onClick={() => setNavOpen(true)}
           aria-label="Open menu"
           aria-expanded={navOpen}
-          className="-ml-2 rounded-lg p-2 text-white transition-colors duration-200 hover:bg-white/10"
+          className="-ml-2 rounded-lg p-2 text-white transition-colors duration-200 hover:bg-ink-raised"
         >
           <Menu className="h-6 w-6" strokeWidth={1.75} />
         </button>
@@ -319,7 +313,7 @@ export default function Layout() {
 
       {/* Backdrop for the mobile drawer */}
       {navOpen && (
-        <div className="fixed inset-0 z-40 bg-ink/50 backdrop-blur-sm lg:hidden" onClick={() => setNavOpen(false)} aria-hidden="true" />
+        <div className="fixed inset-0 z-40 bg-ink/50 lg:hidden" onClick={() => setNavOpen(false)} aria-hidden="true" />
       )}
 
       {/*
@@ -328,7 +322,7 @@ export default function Layout() {
        * mean two copies of the nav state to keep in step.
        */}
       <aside
-        className={`fixed top-[var(--staging-h)] bottom-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-hidden bg-gradient-to-b from-ink-soft to-ink shadow-2xl shadow-ink/30 transition-[transform,width] duration-200 ease-out lg:sticky lg:top-[var(--staging-h)] lg:z-auto lg:h-[calc(100dvh-var(--staging-h))] lg:w-[var(--sidebar-w)] lg:max-w-none lg:translate-x-0 ${
+        className={`fixed top-[var(--staging-h)] bottom-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-hidden bg-ink shadow-2xl transition-[transform,width] duration-200 ease-out lg:sticky lg:top-[var(--staging-h)] lg:z-auto lg:h-[calc(100dvh-var(--staging-h))] lg:w-[var(--sidebar-w)] lg:max-w-none lg:translate-x-0 ${
           navOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

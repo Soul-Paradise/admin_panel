@@ -455,7 +455,7 @@ function ReviewForm({
                   aria-checked={form.rating === n}
                   aria-label={`${n} star${n === 1 ? '' : 's'}`}
                   onClick={() => set('rating', n)}
-                  className="rounded p-0.5 transition-transform hover:scale-110"
+                  className="rounded p-0.5 transition-transform"
                 >
                   <Star className={`h-6 w-6 ${n <= form.rating ? 'fill-warn text-warn' : 'text-tertiary-button'}`} />
                 </button>

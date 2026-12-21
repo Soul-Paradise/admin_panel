@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 @import "tailwindcss";
+@import "./matte-palette.css"; /* same file as the site */
 
 /*
  * The customer-facing site's palette, copied verbatim from
@@ -17,25 +18,33 @@
   --color-death: #000000;
 
   /* Brand blue */
-  --color-primary-button: #1D5FD1;
-  --color-secondary-button: #164BA6; /* primary hover / pressed */
-  --color-links: #1D5FD1;
-  --color-active: #1D5FD1;
-  --color-primary-tint: #EAF1FD;
+  --color-primary-button: #1F4480;
+  --color-secondary-button: #173463; /* primary hover / pressed */
+  --color-links: #1F4480;
+  --color-active: #1F4480;
+  --color-primary-tint: #E9EEF5;
 
   /* Sunset orange - primary booking actions only */
-  --color-accent-light: #F7931E;
-  --color-accent: #EF5A24;
-  --color-accent-hover: #D94A17;
+  --color-accent-light: #B0732F;
+  --color-accent: #9E4022;
+  --color-accent-hover: #82331A;
 
   /* Navy ink - footer, dark bands */
   --color-ink: #0E2238;
   --color-ink-soft: #17324F;
+  --color-ink-raised: #26384C; /* buttons and tiles on dark bands (solid, not a white film) */
+  --color-ink-raised-hover: #35465A;
 
   /* Status */
-  --color-success: #16A36A;
-  --color-warn: #F59E0B;
-  --color-danger: #E5484D;
+  --color-success: #256347;
+  --color-success-hover: #1C4C36;
+  --color-warn: #B07D2B;
+  --color-danger: #962F34;
+  --color-danger-hover: #7A262A;
+  --color-danger-tint: #F4EAEB;
+  --color-success-tint: #E9EFED;
+  --color-warn-tint: #F7F2EA;
+  --color-accent-tint: #F5ECE9;
 
   --font-nunito: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Roboto, sans-serif;

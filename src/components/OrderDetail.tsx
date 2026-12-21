@@ -585,7 +585,7 @@ export function OrderDetailModal({
         data ? (
           <button
             onClick={copy}
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary-button px-4 py-2 text-sm font-bold text-white hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary-button px-4 py-2 text-sm font-bold text-white hover:bg-secondary-button"
           >
             {copied ? (
               <Check className="h-4 w-4" />

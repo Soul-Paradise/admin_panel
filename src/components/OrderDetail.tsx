@@ -407,7 +407,7 @@ function HotelSections({ r }: { r: Record<string, any> }) {
           rows={[
             ["Charged to customer", inr(p.amount ?? v.totalAmount)],
             ["Commission", inr(p.commission)],
-            ["Benzy total", inr(p.supplierTotal ?? r.supplier?.netAmount)],
+            ["Benzy gross / net", `${inr(p.supplierGross ?? r.supplier?.grossAmount)} / ${inr(p.supplierTotal ?? r.supplier?.netAmount)}`],
             ["Base rate (customer)", inr(fb.baseRate)],
             ["TCS", inr(fb.tcsOnTotal)],
           ]}

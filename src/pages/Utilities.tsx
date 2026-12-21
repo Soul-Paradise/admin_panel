@@ -1,3 +1,4 @@
+import { formatInr } from '../lib/money';
 import { useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
@@ -25,7 +26,7 @@ const RANGES: { key: RangeKey; label: string }[] = [
 ];
 
 function money(n: number): string {
-  return `₹${Math.round(n).toLocaleString('en-IN')}`;
+  return formatInr(n);
 }
 
 function shortDate(iso: string): string {

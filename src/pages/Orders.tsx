@@ -1,3 +1,4 @@
+import { formatInr } from '../lib/money';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgePercent, Building2, IndianRupee, Plane, Receipt, RefreshCw, Search, ShieldCheck, type LucideIcon } from 'lucide-react';
@@ -42,7 +43,7 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
 ];
 
 const inr = (n: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n || 0);
+  formatInr(n);
 
 function formatDateTime(iso: string): string {
   return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });

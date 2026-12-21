@@ -12,7 +12,7 @@ import {
   type Path,
 } from '../lib/content-form';
 import { ACCENTS, ICONS, ICON_NAMES } from '../lib/site-content';
-import { BTN_GHOST, BTN_SM, FIELD_LABEL, GRADIENTS, INPUT, LABEL, SELECT, type Accent } from '../lib/ui-styles';
+import { BTN_GHOST, BTN_SM, FIELD_LABEL, SOLIDS, INPUT, LABEL, SELECT, type Accent } from '../lib/ui-styles';
 import ImagePicker from './ImagePicker';
 import Switch from './Switch';
 
@@ -204,7 +204,7 @@ function StringField({ keyName, value, path, ctx }: { keyName: string; value: st
               title={a}
               disabled={ctx.disabled}
               onClick={() => ctx.set(path, a)}
-              className={`h-8 w-8 rounded-full bg-gradient-to-br ${GRADIENTS[a as Accent]} ring-offset-2 transition ${value === a ? 'ring-2 ring-links' : 'opacity-70 hover:opacity-100'}`}
+              className={`h-8 w-8 rounded-full ${SOLIDS[a as Accent]} ring-offset-2 transition ${value === a ? 'ring-2 ring-links' : 'opacity-70 hover:opacity-100'}`}
             />
           ))}
         </div>
@@ -329,7 +329,7 @@ function ListToolbar({
       <button
         type="button"
         onClick={onRemove}
-        className={`${ICON_BTN} hover:!bg-danger/10 hover:!text-danger`}
+        className={`${ICON_BTN} hover:!bg-danger-tint hover:!text-danger`}
         title="Remove"
         aria-label={`Remove ${name}`}
       >

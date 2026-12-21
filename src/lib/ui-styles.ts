@@ -16,7 +16,7 @@ export const PAGE = 'mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8'
 export const CARD = 'rounded-2xl border border-tertiary-button bg-peace shadow-sm';
 
 /** Card that lifts on hover, for clickable tiles (the site's result card). */
-export const CARD_LINK = `${CARD} transition-all duration-200 hover:-translate-y-0.5 hover:border-links/30 hover:shadow-lg`;
+export const CARD_LINK = `${CARD} transition-all duration-200 hover:border-links/30 hover:shadow-lg`;
 
 /** Small uppercase label, like the site's summary-bar labels. */
 export const LABEL = 'text-[10px] font-bold uppercase tracking-[0.14em] text-inactive';
@@ -29,7 +29,7 @@ const BTN_BASE =
   'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-200 disabled:pointer-events-none disabled:opacity-60';
 
 /** Main action: solid brand blue (the site's "Log in" / "Back to results"). */
-export const BTN_PRIMARY = `${BTN_BASE} bg-primary-button text-peace shadow-sm shadow-primary-button/25 hover:bg-secondary-button hover:shadow-md`;
+export const BTN_PRIMARY = `${BTN_BASE} bg-primary-button text-peace hover:bg-secondary-button`;
 
 /** Secondary action: blue outline that fills on hover (the site's "Modify Search"). */
 export const BTN_OUTLINE = `${BTN_BASE} border border-links bg-peace text-links hover:bg-links hover:text-peace`;
@@ -41,7 +41,7 @@ export const BTN_GHOST = `${BTN_BASE} border border-tertiary-button bg-peace tex
 export const BTN_DANGER = `${BTN_BASE} border border-danger bg-peace text-danger hover:bg-danger hover:text-peace`;
 
 /** Approve / confirm action. */
-export const BTN_SUCCESS = `${BTN_BASE} bg-success text-peace shadow-sm hover:brightness-95`;
+export const BTN_SUCCESS = `${BTN_BASE} bg-success text-peace hover:bg-success-hover`;
 
 /** Compact pill for table rows; append to a BTN_* class. */
 export const BTN_SM = '!px-3.5 !py-1.5 !text-xs';
@@ -73,7 +73,7 @@ export const CHECKBOX = 'h-4 w-4 shrink-0 rounded border-tertiary-button accent-
 export const TABLE_HEAD = 'bg-background';
 export const TH = `px-5 py-3 text-left ${LABEL}`;
 export const TBODY = 'divide-y divide-tertiary-button';
-export const TROW = 'transition-colors hover:bg-primary-tint/40';
+export const TROW = 'transition-colors hover:bg-primary-tint';
 
 // ---------------------------------------------------------------------------
 // Status tones + accents
@@ -83,25 +83,25 @@ export type Tone = 'blue' | 'green' | 'amber' | 'red' | 'purple' | 'slate';
 
 export const TONES: Record<Tone, string> = {
   blue: 'bg-primary-tint text-links',
-  green: 'bg-success/10 text-success',
-  amber: 'bg-warn/15 text-amber-700',
-  red: 'bg-danger/10 text-danger',
+  green: 'bg-success-tint text-success',
+  amber: 'bg-warn-tint text-amber-700',
+  red: 'bg-danger-tint text-danger',
   purple: 'bg-purple-500/10 text-purple-700',
   slate: 'bg-background text-inactive ring-1 ring-tertiary-button',
 };
 
-/** The site's icon-tile gradients (components/Page/palette.ts). */
-export const GRADIENTS = {
-  blue: 'from-blue-500 to-indigo-600',
-  green: 'from-emerald-500 to-teal-600',
-  orange: 'from-orange-500 to-red-500',
-  purple: 'from-purple-500 to-violet-600',
-  teal: 'from-teal-500 to-cyan-600',
-  pink: 'from-pink-500 to-rose-600',
-  slate: 'from-slate-600 to-slate-800',
+/** The site's solid, matte accents (components/Page/palette.ts). No gradients. */
+export const SOLIDS = {
+  blue: 'bg-blue-600',
+  green: 'bg-emerald-600',
+  orange: 'bg-orange-600',
+  purple: 'bg-purple-600',
+  teal: 'bg-teal-600',
+  pink: 'bg-pink-600',
+  slate: 'bg-slate-700',
 } as const;
 
-export type Accent = keyof typeof GRADIENTS;
+export type Accent = keyof typeof SOLIDS;
 
 
 // ---------------------------------------------------------------------------

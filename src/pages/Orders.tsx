@@ -136,7 +136,7 @@ export default function Orders() {
           <button
             onClick={() => load()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition-colors hover:bg-ink-raised-hover disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -287,7 +287,7 @@ export default function Orders() {
                             <button
                               type="button"
                               onClick={() => setViewing({ service: o.service, bookingId: o.bookingId })}
-                              className="rounded-full px-3 py-1 text-xs font-bold text-links ring-1 ring-tertiary-button hover:bg-primary-tint/50"
+                              className="rounded-full px-3 py-1 text-xs font-bold text-links ring-1 ring-tertiary-button hover:bg-primary-tint"
                             >
                               View
                             </button>

@@ -22,7 +22,7 @@ export default function BrandLogo({
   const src = images?.logo && images.logo !== failed ? images.logo : null;
 
   if (src) {
-    return <img src={src} alt="Soul Paradise" className={`drop-shadow ${className}`} onError={() => setFailed(src)} />;
+    return <img src={src} alt="Soul Paradise" className={className} onError={() => setFailed(src)} />;
   }
   if (!wordmark) return null;
   return (

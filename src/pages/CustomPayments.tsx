@@ -158,7 +158,7 @@ export default function CustomPayments() {
           <button
             onClick={() => load()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink-raised px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition-colors hover:bg-ink-raised-hover disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh

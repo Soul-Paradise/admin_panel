@@ -33,10 +33,7 @@ export default function Login() {
           </>
         ) : (
           // No photo chosen in Site Content > Site-wide images: plain navy panel.
-          <div className="absolute inset-0 bg-gradient-to-br from-ink-soft to-ink" aria-hidden="true">
-            <span className="absolute -top-24 -left-16 h-80 w-80 rounded-full bg-blue-500/25 blur-3xl" />
-            <span className="absolute right-0 bottom-0 h-72 w-72 rounded-full bg-orange-500/15 blur-3xl" />
-          </div>
+          <div className="absolute inset-0 bg-ink" aria-hidden="true" />
         )}
         <div className="absolute top-6 left-8 z-10">
           <BrandLogo className="h-16 w-auto" />
@@ -44,11 +41,6 @@ export default function Login() {
       </div>
 
       <div className="relative flex-2 overflow-y-auto">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <span className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/15 blur-3xl" />
-          <span className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-orange-400/10 blur-3xl" />
-        </div>
-
         <div className="absolute top-3 left-4 z-10 sm:top-4 sm:left-6 lg:hidden">
           <BrandLogo className="h-12 w-auto" tone="dark" />
         </div>
@@ -66,7 +58,7 @@ export default function Login() {
             {error && (
               <div
                 role="alert"
-                className="mb-4 flex items-start gap-2.5 rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm font-semibold text-danger"
+                className="mb-4 flex items-start gap-2.5 rounded-xl border border-danger/30 bg-danger-tint p-3 text-sm font-semibold text-danger"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
                 <span className="flex-1 leading-relaxed">{error}</span>

@@ -501,7 +501,7 @@ function CommissionBreakdown({ commission: c, rangeLabel }: { commission: Analyt
   return (
     <>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-xl bg-success/10 p-4">
+        <div className="rounded-xl bg-success-tint p-4">
           <p className={LABEL}>Earned {rangeLabel}</p>
           <p className="mt-1 text-3xl font-extrabold tabular-nums text-foreground" data-testid="commission-earned">
             {inr(c.earned)}
@@ -609,7 +609,7 @@ function Attention({ analytics, canRead }: { analytics: AnalyticsOverview; canRe
   const open = items.filter((i) => i.count > 0);
   if (open.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-xl bg-success/10 px-4 py-8 text-center">
+      <div className="flex flex-col items-center rounded-xl bg-success-tint px-4 py-8 text-center">
         <CheckCircle2 className="h-8 w-8 text-success" />
         <p className="mt-2 text-sm font-bold text-foreground">All caught up</p>
         <p className="text-xs text-inactive">Nothing needs your attention right now.</p>
@@ -626,7 +626,7 @@ function Attention({ analytics, canRead }: { analytics: AnalyticsOverview; canRe
               <span className="block text-sm font-bold text-foreground group-hover:text-links">{i.label}</span>
               <span className="block truncate text-xs text-inactive">{i.detail}</span>
             </span>
-            <span className={`min-w-8 rounded-full px-2.5 py-0.5 text-center text-sm font-extrabold tabular-nums ${i.count > 0 ? 'bg-danger/10 text-danger' : 'bg-slate-100 text-inactive'}`}>
+            <span className={`min-w-8 rounded-full px-2.5 py-0.5 text-center text-sm font-extrabold tabular-nums ${i.count > 0 ? 'bg-danger-tint text-danger' : 'bg-slate-100 text-inactive'}`}>
               {i.count}
             </span>
           </>
@@ -634,7 +634,7 @@ function Attention({ analytics, canRead }: { analytics: AnalyticsOverview; canRe
         return (
           <li key={i.key}>
             {i.to ? (
-              <Link to={i.to} className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-primary-tint/50">
+              <Link to={i.to} className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-primary-tint">
                 {body}
               </Link>
             ) : (

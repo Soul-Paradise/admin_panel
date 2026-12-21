@@ -1,3 +1,4 @@
+import { formatInr } from '../lib/money';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -45,7 +46,7 @@ interface UserCounts {
 
 
 const inr = (n: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n || 0);
+  formatInr(n);
 
 function greeting(now = new Date()) {
   const h = now.getHours();

@@ -1,3 +1,4 @@
+import { formatInr } from '../lib/money';
 import { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Building2, ChevronLeft, Clock, Handshake, Plane, ReceiptText, ShieldCheck, Ticket, Wallet } from 'lucide-react';
@@ -61,7 +62,7 @@ function statusTone(status: string): Tone {
 }
 
 function money(amount: number | null | undefined): string {
-  return `₹${(amount ?? 0).toLocaleString('en-IN')}`;
+  return formatInr(amount);
 }
 
 function formatDate(value: string | null | undefined): string {

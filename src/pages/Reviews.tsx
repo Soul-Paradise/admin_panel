@@ -1,5 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Clock, FileText, MapPin, MessageSquareQuote, Pencil, Pin, PinOff, Plus, Star } from 'lucide-react';
+import {
+  BadgeCheck,
+  Clock,
+  FileText,
+  Mail,
+  MapPin,
+  MessageSquareQuote,
+  Pencil,
+  Pin,
+  PinOff,
+  Plus,
+  Star,
+  Ticket,
+} from 'lucide-react';
 import { api, type Testimonial, type TestimonialInput } from '../lib/api';
 import { useAccess } from '../hooks/useAccess';
 import ImagePicker from '../components/ImagePicker';
@@ -8,6 +21,13 @@ import { Alert, Badge, EmptyState, HeroStat, Modal, PageHeader, Pagination, Pane
 import { BTN_DANGER, BTN_GHOST, BTN_PRIMARY, BTN_SM, BTN_SUCCESS, CARD, FIELD_LABEL, INPUT, PAGE } from '../lib/ui-styles';
 
 type TabKey = 'pending' | 'approved' | 'all';
+
+/** Booking reviews: which kind of booking the customer reviewed. */
+const BOOKING_LABEL: Record<string, string> = {
+  FLIGHT: 'Flight',
+  HOTEL: 'Hotel',
+  INSURANCE: 'Insurance',
+};
 
 const TABS: { key: TabKey; label: string; approved: boolean | undefined }[] = [
   { key: 'pending', label: 'Pending', approved: false },
@@ -272,7 +292,28 @@ export default function Reviews() {
                           </Badge>
                         )}
                         {t.source === 'ADMIN' && <Badge tone="slate">Added by admin</Badge>}
+                        {t.source === 'BOOKING' && (
+                          <Badge tone="green">
+                            <BadgeCheck className="h-3 w-3" /> Verified booking
+                          </Badge>
+                        )}
                       </div>
+
+                      {(t.email || t.bookingRef) && (
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-inactive">
+                          {t.email && (
+                            <a href={`mailto:${t.email}`} className="inline-flex items-center gap-1 hover:text-links">
+                              <Mail className="h-3 w-3" /> {t.email}
+                            </a>
+                          )}
+                          {t.bookingRef && (
+                            <span className="inline-flex items-center gap-1">
+                              <Ticket className="h-3 w-3" />
+                              {BOOKING_LABEL[t.bookingType ?? ''] ?? 'Booking'} {t.bookingRef}
+                            </span>
+                          )}
+                        </p>
+                      )}
 
                       <p className="mt-3 text-sm leading-relaxed whitespace-pre-wrap break-words text-foreground">{t.review}</p>
 

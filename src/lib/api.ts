@@ -380,8 +380,14 @@ export interface Testimonial {
   destination: string | null;
   /** Pinned reviews are listed first on the site. */
   isPinned: boolean;
-  /** CUSTOMER = submitted on the site; ADMIN = added here. */
-  source: 'CUSTOMER' | 'ADMIN' | string;
+  /** CUSTOMER = submitted on the site; ADMIN = added here; BOOKING = a customer reviewing their booking. */
+  source: 'CUSTOMER' | 'ADMIN' | 'BOOKING' | string;
+  /** Reviewer's email (booking reviews only). Never shown on the public site. */
+  email?: string | null;
+  /** FLIGHT | HOTEL | INSURANCE for a booking review. */
+  bookingType?: 'FLIGHT' | 'HOTEL' | 'INSURANCE' | null;
+  /** Our booking id (as Orders shows it). */
+  bookingRef?: string | null;
   createdAt: string;
   updatedAt: string;
 }

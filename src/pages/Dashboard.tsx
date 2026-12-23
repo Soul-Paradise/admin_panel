@@ -76,6 +76,7 @@ export default function Dashboard() {
   const [recentUsers, setRecentUsers] = useState<User[]>([]);
   const [analytics, setAnalytics] = useState<AnalyticsOverview | null>(null);
   const [activity, setActivity] = useState<AuditLogEntry[]>([]);
+  const [activityFailed, setActivityFailed] = useState(false);
   const [loadingUsers, setLoadingUsers] = useState(showUsers);
   const [loadingAnalytics, setLoadingAnalytics] = useState(showAnalytics);
   const [error, setError] = useState<string | null>(null);
@@ -83,33 +84,44 @@ export default function Dashboard() {
   // People + activity: independent of the range switch, fetched once.
   useEffect(() => {
     let cancelled = false;
-    async function load() {
+    // People and activity load on their own: one failing (say the activity feed)
+    // must not blank the other or put an error banner over the whole page.
+    async function loadPeople() {
+      if (!showUsers) return;
       try {
-        const [all, customers, agents, admins, recent, logs] = await Promise.all([
-          showUsers ? api.getUsers({ limit: 1 }) : null,
-          showUsers ? api.getUsers({ role: 'USER', limit: 1 }) : null,
-          showUsers ? api.getUsers({ role: 'AGENT', limit: 1 }) : null,
-          showUsers ? api.getUsers({ role: 'ADMIN', limit: 1 }) : null,
-          showUsers ? api.getUsers({ limit: 5 }) : null,
-          showAudit ? api.getAuditLogs({ limit: 5 }) : null,
+        const [all, customers, agents, admins, recent] = await Promise.all([
+          api.getUsers({ limit: 1 }),
+          api.getUsers({ role: 'USER', limit: 1 }),
+          api.getUsers({ role: 'AGENT', limit: 1 }),
+          api.getUsers({ role: 'ADMIN', limit: 1 }),
+          api.getUsers({ limit: 5 }),
         ]);
         if (cancelled) return;
-        if (all && customers && agents && admins) {
-          setCounts({
-            total: all.pagination.total,
-            customers: customers.pagination.total,
-            agents: agents.pagination.total,
-            admins: admins.pagination.total,
-          });
-        }
-        if (recent) setRecentUsers(recent.users);
-        if (logs) setActivity(logs.items);
+        setCounts({
+          total: all.pagination.total,
+          customers: customers.pagination.total,
+          agents: agents.pagination.total,
+          admins: admins.pagination.total,
+        });
+        setRecentUsers(recent.users);
       } catch (err) {
         console.error('Failed to load dashboard people data:', err);
         if (!cancelled) setError('Some dashboard data could not be loaded. Please refresh.');
-      } finally {
-        if (!cancelled) setLoadingUsers(false);
       }
+    }
+    async function loadActivity() {
+      if (!showAudit) return;
+      try {
+        const logs = await api.getAuditLogs({ limit: 5 });
+        if (!cancelled) setActivity(logs.items);
+      } catch (err) {
+        console.error('Failed to load recent admin activity:', err);
+        if (!cancelled) setActivityFailed(true);
+      }
+    }
+    async function load() {
+      await Promise.all([loadPeople(), loadActivity()]);
+      if (!cancelled) setLoadingUsers(false);
     }
     load();
     return () => {
@@ -325,6 +337,13 @@ export default function Dashboard() {
               </SectionTitle>
               {loadingUsers ? (
                 <ListSkeleton />
+              ) : activityFailed ? (
+                <p className="py-6 text-center text-sm text-inactive">
+                  Recent activity couldn't be loaded.{' '}
+                  <Link to="/audit-logs" className="font-semibold text-links hover:underline">
+                    Open the audit log
+                  </Link>
+                </p>
               ) : activity.length === 0 ? (
                 <EmptyState icon={Activity} title="No activity yet" />
               ) : (
